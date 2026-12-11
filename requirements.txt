@@ -1,0 +1,20 @@
+# i2b runtime dependencies (Python 3.10+)
+#
+#   h2            HTTP/2 client. Needed for the leak and chain modes only.
+#   cryptography  AES/3DES for Framework45 (encrypted) ViewState: check/exec/
+#                 chain against Framework45 pages. Legacy pages and the leak
+#                 leg do not need it.
+#
+# check/exec against a legacy (Framework20SP1/SP2) page run on the standard
+# library alone.
+#
+# Install into a venv (system Pythons on Kali/Debian are externally managed,
+# PEP 668):
+#     python3 -m venv .venv
+#     .venv/bin/pip install -r requirements.txt
+#     .venv/bin/python i2b.py ...
+# or use the distro packages:  sudo apt install python3-h2 python3-cryptography
+#
+# Tested with h2 4.3.0, cryptography 49.0.0, Python 3.13/3.14.
+h2>=3.0
+cryptography>=3.1
